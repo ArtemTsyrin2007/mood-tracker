@@ -16,21 +16,32 @@ body {
 }
 
 header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   background: linear-gradient(135deg, #ffe8dc 0%, #ffd8c4 100%);
   padding: 24px 20px;
   border-bottom: 1px solid #f8c4aa;
 }
 
 header h1 {
-  margin: 0 0 12px 0;
+  margin: 0;
   font-size: 1.8rem;
   color: #3b2824;
 }
 
-main {
+main,
+aside {
   max-width: 720px;
-  margin: 0 auto;
-  padding: 32px 16px;
+  margin: 0 auto 32px auto;
+  padding: 0 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
 section {
@@ -43,16 +54,17 @@ section h2 {
   color: #3b2824;
 }
 
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
 article {
   background-color: #eaf5f0;
   border: 1px solid #cce8dc;
   border-radius: 16px;
   padding: 14px;
-  margin-bottom: 12px;
-}
-
-article:last-child {
-  margin-bottom: 0;
 }
 
 article h3 {
@@ -104,4 +116,46 @@ footer {
 
 footer p {
   margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 600px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 24px;
+    max-width: 1120px;
+    margin: 0 auto 32px auto;
+    align-items: start;
+  }
+
+  main,
+  aside {
+    max-width: none;
+    margin: 0;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
 }
