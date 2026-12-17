@@ -19,40 +19,32 @@
         <!-- Секція додавання нового запису -->
         <section id="add-mood">
           <h2>Відмітити настрій</h2>
-          <form action="#" method="post">
+          <form id="mood-form">
             <div>
-              <label for="mood-date">Дата та час:</label>
+              <label for="mood-date">Дата</label>
+              <input id="mood-date" name="date" type="date" required />
+            </div>
+
+            <div>
+              <label for="mood-value">Настрій (1–5)</label>
               <input
-                type="datetime-local"
-                id="mood-date"
-                name="mood_date"
+                id="mood-value"
+                name="mood"
+                type="number"
+                min="1"
+                max="5"
                 required
               />
             </div>
 
             <div>
-              <label for="mood-level">Оцінка настрою (від 1 до 5):</label>
-              <select id="mood-level" name="mood_level">
-                <option value="5">Чудовий (5)</option>
-                <option value="4">Гарний (4)</option>
-                <option value="3">Нейтральний (3)</option>
-                <option value="2">Поганий (2)</option>
-                <option value="1">Жахливий (1)</option>
-              </select>
+              <label for="mood-note">Нотатка</label>
+              <input id="mood-note" name="note" type="text" maxlength="200" />
+              <p id="note-counter">Залишилось символів: 200</p>
             </div>
 
             <div>
-              <label for="mood-note">Нотатка до запису:</label>
-              <textarea
-                id="mood-note"
-                name="mood_note"
-                rows="3"
-                placeholder="Що вплинуло на ваш настрій?"
-              ></textarea>
-            </div>
-
-            <div>
-              <button type="submit">Зберегти настрій</button>
+              <button type="submit">Додати запис</button>
             </div>
           </form>
         </section>
@@ -60,50 +52,15 @@
         <!-- Секція історії записів -->
         <section id="mood-history">
           <h2>Історія записів</h2>
-          <div class="cards">
-            <article class="mood-card mood-card--5">
-              <div class="mood-card__top">
-                <h3>01 жовтня 2026</h3>
-                <span class="mood-badge">Рівень 5/5 — Чудовий</span>
-              </div>
-              <p><strong>Настрій:</strong> Чудовий (5/5)</p>
-              <p>
-                <strong>Коментар:</strong> Здав лабораторні вчасно, продуктивний
-                день.
-              </p>
-            </article>
-
-            <article class="mood-card mood-card--3">
-              <div class="mood-card__top">
-                <h3>30 вересня 2026</h3>
-                <span class="mood-badge">Рівень 3/5 — Нейтральний</span>
-              </div>
-              <p><strong>Настрій:</strong> Нейтральний (3/5)</p>
-              <p>
-                <strong>Коментар:</strong> Звичайний день, багато рутинних
-                завдань.
-              </p>
-            </article>
-
-            <article class="mood-card mood-card--4">
-              <div class="mood-card__top">
-                <h3>29 вересня 2026</h3>
-                <span class="mood-badge">Рівень 4/5 — Гарний</span>
-              </div>
-              <p><strong>Настрій:</strong> Гарний (4/5)</p>
-              <p>
-                <strong>Коментар:</strong> Гарна прогулянка ввечері після пар.
-              </p>
-            </article>
-          </div>
+          <div class="cards"></div>
         </section>
       </main>
 
       <!-- Бічна панель: статистика / підсумок -->
       <aside>
         <h2>Статистика за тиждень</h2>
-        <p>Середня оцінка настрою: <strong>4.0 / 5</strong></p>
-        <p>Всього зроблено записів: <strong>3</strong></p>
+        <p id="avg-mood">Середній настрій: 0.00</p>
+        <p>Всього зроблено записів: <strong>7</strong></p>
         <p>Найчастіша емоція: <em>Спокій / Задоволення</em></p>
       </aside>
     </div>
